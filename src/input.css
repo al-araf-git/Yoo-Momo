@@ -28,6 +28,14 @@
 
 /* ---------- Hero sign ---------- */
 @layer components {
+  /* --en is the English letter size; everything else in the sign follows it */
+  #sign { --en: 14.9vw; display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: end; row-gap: calc(var(--en) * .22); }
+  .sign-en { display: flex; align-items: baseline; font-size: var(--en); line-height: .8; letter-spacing: -.01em; }
+  .sign-ko { display: grid; grid-template-columns: repeat(2, calc(var(--en) * 1.05)); gap: calc(var(--en) * .12); margin-bottom: calc(var(--en) * .055); }
+  .word-bang { flex: none; width: auto; height: .76em; margin-left: .06em; overflow: visible; }
+  .word-momo { display: block; flex: none; width: .62em; margin-left: .03em; }
+  @media (width >= 64rem) { #sign { --en: min(15.4vw, 14rem, 23.5svh); } }
+
   .glyph { display: block; width: 100%; height: auto; overflow: visible; }
   .glyph * { transform-box: fill-box; }
 
@@ -107,7 +115,7 @@
 
 /* Phones held sideways */
 @media (orientation: landscape) and (height < 32rem) and (width < 64rem) {
-  #sign { max-width: 34rem; grid-template-columns: repeat(4, 1fr); }
+  #sign { --en: min(13vw, 19svh); }
   #bowl-stage { grid-template: auto 1fr / 1fr 1fr; padding: 1.25rem 1.25rem 5rem; }
   #bowl-stage > div { grid-area: 1 / 2 / 3 / 3; }
   #bowl-svg { max-height: calc(100svh - 6.25rem); }
