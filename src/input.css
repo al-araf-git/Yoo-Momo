@@ -28,6 +28,13 @@
 
 /* ---------- Hero sign ---------- */
 @layer components {
+  .word { display: flex; flex-direction: column; gap: 0 .22em; font-size: min(26.5vw, 21svh); line-height: .86; letter-spacing: -.01em; }
+  .word-part { display: flex; align-items: baseline; }
+  .word-bang { flex: none; width: auto; height: .76em; margin-left: .06em; overflow: visible; }
+  .word-bang * { transform-box: fill-box; }
+  .word-momo { display: block; flex: none; width: .62em; margin-left: .03em; }
+  @media (width >= 64rem) { .word { flex-direction: row; align-items: baseline; font-size: min(15vw, 14.5rem, 36svh); } }
+
   .glyph { display: block; width: 100%; height: auto; overflow: visible; }
   .glyph * { transform-box: fill-box; }
 
@@ -107,7 +114,8 @@
 
 /* Phones held sideways */
 @media (orientation: landscape) and (height < 32rem) and (width < 64rem) {
-  #sign { max-width: 34rem; grid-template-columns: repeat(4, 1fr); }
+  .word { flex-direction: row; align-items: baseline; font-size: min(15vw, 36svh); }
+  #sign { margin-top: 1rem; width: 9rem; }
   #bowl-stage { grid-template: auto 1fr / 1fr 1fr; padding: 1.25rem 1.25rem 5rem; }
   #bowl-stage > div { grid-area: 1 / 2 / 3 / 3; }
   #bowl-svg { max-height: calc(100svh - 6.25rem); }
