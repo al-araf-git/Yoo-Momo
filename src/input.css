@@ -1,0 +1,138 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../assets/main.js";
+
+@theme {
+  --color-sun: #ffd60a;      /* logo yellow */
+  --color-gochu: #d0101a;    /* logo red */
+  --color-ink: #000000;
+  --color-dough: #fff3d6;
+  --color-plate: #14409c;    /* Korean address-plate blue */
+  --color-oil: #ff9a24;      /* frying oil */
+  --color-pa: #0c7a4b;       /* spring onion */
+  --color-rose: #f7a1b5;
+  --font-sign: "Black Han Sans", "Anek Bangla", sans-serif;
+  --font-body: "Gothic A1", "Anek Bangla", system-ui, sans-serif;
+  --font-bangla: "Anek Bangla", sans-serif;
+  --ease-drop: cubic-bezier(.3, 1.5, .5, 1);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { overflow-x: clip; }
+  h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+}
+
+/* ---------- Hero sign ---------- */
+@layer components {
+  .glyph { display: block; width: 100%; height: auto; overflow: visible; }
+  .glyph * { transform-box: fill-box; }
+
+  .g-momo { transform-origin: 50% 100%; animation: momo-drop .95s .15s both; }
+  .g-stem { transform-origin: 50% 100%; animation: grow-y .3s var(--ease-drop) both; }
+  .g-bar  { transform-origin: 0 50%; animation: grow-x .4s var(--ease-out) both; }
+  .g-box  { transform-origin: 50% 100%; animation: stamp .45s var(--ease-drop) both; }
+  .g-stick { animation: stick .5s cubic-bezier(.5, 0, .8, .5) both; }
+  .g-dot { transform-origin: 50% 50%; animation: pop .4s 1.55s var(--ease-drop) both; }
+  .g-steam path { stroke-dasharray: 30 100; animation: steam 3.6s linear infinite; }
+  .g-steam path:nth-child(2) { animation-delay: -1.3s; }
+  .g-steam path:nth-child(3) { animation-delay: -2.4s; }
+  .g-eyes { transform-origin: 50% 50%; animation: blink 4.5s 2.5s infinite; }
+  .g-peek { animation: peek .7s 1.7s var(--ease-drop) both; }
+  .poke .g-squish { transform-origin: 50% 100%; animation: squish .6s; }
+
+  /* ---------- Bowl ---------- */
+  .ing { transform-box: view-box; transform-origin: 300px 300px; }
+  .js .ing { opacity: 0; transform: scale(1.55) rotate(14deg); transition: transform .55s var(--ease-drop), opacity .2s; }
+  .js .ing.in { opacity: 1; transform: none; }
+  .js #bowl-track { height: 560svh; }
+  .js #bowl-stage { position: sticky; top: 0; height: 100svh; }
+  .js .step { transition: color .25s, opacity .25s; }
+
+  @media (width < 64rem) {
+    .js #steps { display: grid; }
+    .js .step { grid-area: 1 / 1; opacity: 0; visibility: hidden; }
+    .js .step.on { opacity: 1; visibility: visible; }
+  }
+  @media (width >= 64rem) {
+    .js .step { opacity: .45; }
+    .js .step.past { opacity: 1; }
+    .js .step.on { opacity: 1; color: var(--color-sun); }
+  }
+
+  /* ---------- Menu ---------- */
+  .cat { scroll-margin-top: 3.5rem; }
+  .items { display: grid; gap: 2.75rem 1.25rem; text-align: center; }
+  .cat h4:not(.font-sign) { font-weight: 800; font-size: 1.0625rem; line-height: 1.25; text-wrap: balance; }
+  .price { margin-top: .25rem; font-family: var(--font-sign); font-size: 1.625rem; line-height: 1.1; }
+
+  .tiers { border: solid #000; border-width: 0 4px; }
+  .tier-in { background: #4a2408; }
+  .tier-in .bao { margin-bottom: -.35rem; }
+  .tier-rim {
+    position: relative; min-height: 6.25rem; padding: 1rem .5rem 1.1rem; text-align: center;
+    border: solid #000; border-width: 4px 0;
+    background: linear-gradient(#d79a3c 0 .45rem, #0000 0 calc(100% - .45rem), #d79a3c 0) , #f0c574;
+  }
+  .solo .bao { max-width: 10rem; }
+  .steam path { stroke-dasharray: 30 100; animation: steam 4s linear infinite; }
+  .steam path:nth-child(2) { animation-delay: -1.5s; }
+  .steam path:nth-child(3) { animation-delay: -2.7s; }
+  .lid { transform-origin: 100% 100%; transform: translateY(-3.5rem) rotate(4deg); }
+  .bao-body, .dish { transform-origin: 50% 100%; }
+  .bao-body { transform-box: fill-box; }
+  .js #steamer:not(.open) .lid { transform: none; }
+  .js #steamer:not(.open) .steam { opacity: 0; }
+  .lid { transition: transform .8s var(--ease-drop); }
+  .steam { transition: opacity .6s .3s; }
+  .js #steamer:not(.open) .bao { transform: translateY(35%) scale(.8, .6); }
+  .bao { transform-origin: 50% 100%; transition: transform .6s var(--ease-drop); transition-delay: calc(.25s + var(--i, 0) * 70ms); }
+  .bubble { position: relative; font-kerning: none; }
+  .bubble::after {
+    content: ""; position: absolute; left: 4.5rem; top: calc(100% - 1px); width: 2rem; height: 1.6rem;
+    background: inherit; clip-path: polygon(0 0, 100% 0, 25% 100%);
+  }
+  .tap { cursor: pointer; }
+  .tap.boing .bao-body, .tap.boing .dish, .dish.boing { animation: squish .6s; }
+  @media (hover: hover) {
+    .tap:hover .bao-body, .tap:hover .dish { animation: squish .6s; }
+  }
+
+  /* ---------- Train ---------- */
+  .wheel { transform-box: fill-box; transform-origin: 50% 50%; }
+}
+
+/* Phones held sideways */
+@media (orientation: landscape) and (height < 32rem) and (width < 64rem) {
+  #sign { max-width: 34rem; grid-template-columns: repeat(4, 1fr); }
+  #bowl-stage { grid-template: auto 1fr / 1fr 1fr; padding: 1.25rem 1.25rem 5rem; }
+  #bowl-stage > div { grid-area: 1 / 2 / 3 / 3; }
+  #bowl-svg { max-height: calc(100svh - 6.25rem); }
+  #steps { align-self: end; }
+}
+
+@keyframes momo-drop {
+  0% { transform: translateY(-420px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  50% { transform: translateY(0) scale(1.2, .72); animation-timing-function: ease-out; }
+  70% { transform: translateY(-26px) scale(.95, 1.06); animation-timing-function: ease-in; }
+  86% { transform: translateY(0) scale(1.06, .94); }
+  100% { transform: none; }
+}
+@keyframes grow-y { from { transform: scaleY(0); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes stamp { from { transform: scale(0); } }
+@keyframes pop { from { transform: scale(0); } }
+@keyframes stick { from { transform: translateY(-460px); } }
+@keyframes peek { from { transform: translateY(110px); } }
+@keyframes steam { from { stroke-dashoffset: 30; } to { stroke-dashoffset: -100; } }
+@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+@keyframes squish { 25% { transform: scale(1.16, .76); } 55% { transform: scale(.93, 1.09); } 80% { transform: scale(1.03, .97); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .g-steam path, .steam path { stroke-dasharray: none; }
+}
