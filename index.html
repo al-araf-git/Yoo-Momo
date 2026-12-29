@@ -63,8 +63,8 @@
 <main id="main">
 
 <!-- Hero: a shop sign that reads 요! 모모 -->
-<section id="top" class="flex flex-col justify-between gap-10 overflow-clip px-5 pb-12 pt-28 lg:min-h-svh lg:gap-10 lg:px-12 lg:pb-12 lg:pt-28">
-  <!-- The name twice: English on the left, the same sounds in Korean on the right -->
+<section id="top" class="flex flex-col justify-between gap-10 overflow-clip px-5 pb-12 pt-28 lg:gap-20 lg:px-12 lg:pb-16 lg:pt-44">
+  <!-- The name twice: English, then the same sounds in Korean -->
   <div id="sign" class="mx-auto my-auto w-full max-w-[1400px]">
     <div class="sign-en font-sign" role="img" aria-label="Yoo!"><span>Yoo</span><svg class="word-bang" viewBox="0 0 126 300"><symbol id="bang" viewBox="0 0 126 300" overflow="visible">
         <g fill="#d0101a" stroke="#000" stroke-width="6" stroke-linejoin="round">
@@ -73,7 +73,17 @@
           <circle class="g-dot" cx="62" cy="256" r="30"/>
         </g>
       </symbol><use href="#bang" width="126" height="300"/></svg></div>
-    <div class="sign-ko" role="group" aria-label="요!">
+    <div class="sign-en font-sign text-gochu" role="group" aria-label="Momo"><span aria-hidden="true">Mom</span><button type="button" aria-label="Poke the momo" class="poke-me word-momo cursor-pointer touch-manipulation text-ink">
+        <svg class="glyph" viewBox="52 0 196 196" aria-hidden="true">
+          <g class="g-steam" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round">
+          <path pathLength="100" d="M104 8c-14-16 12-26 0-44s10-22 4-36"/>
+          <path pathLength="100" d="M150-6c-14-16 12-26 0-44s10-22 4-36"/>
+          <path pathLength="100" d="M196 8c-14-16 12-26 0-44s10-22 4-36"/>
+        </g>
+          <g class="g-momo"><g class="g-squish"><use href="#momo" x="52" y="0" width="196" height="196"/></g></g>
+        </svg>
+      </button></div>
+    <div class="sign-ko" role="group" aria-label="요! 모모">
       <button type="button" aria-label="Poke the momo" class="poke-me cursor-pointer touch-manipulation">
       <svg class="glyph" viewBox="0 0 300 300" aria-hidden="true">
         <g class="g-steam" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round">
@@ -87,19 +97,7 @@
         <g class="g-momo"><g class="g-squish"><use href="#momo" x="52" y="0" width="196" height="196"/></g></g>
       </svg>
       </button>
-      <svg class="glyph" viewBox="0 0 300 300" aria-hidden="true"><use href="#bang" x="60" y="0" width="126" height="300"/></svg>
-    </div>
-    <div class="sign-en font-sign text-gochu" role="group" aria-label="Momo"><span aria-hidden="true">Mom</span><button type="button" aria-label="Poke the momo" class="poke-me word-momo cursor-pointer touch-manipulation text-ink">
-        <svg class="glyph" viewBox="52 0 196 196" aria-hidden="true">
-          <g class="g-steam" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round">
-          <path pathLength="100" d="M104 8c-14-16 12-26 0-44s10-22 4-36"/>
-          <path pathLength="100" d="M150-6c-14-16 12-26 0-44s10-22 4-36"/>
-          <path pathLength="100" d="M196 8c-14-16 12-26 0-44s10-22 4-36"/>
-        </g>
-          <g class="g-momo"><g class="g-squish"><use href="#momo" x="52" y="0" width="196" height="196"/></g></g>
-        </svg>
-      </button></div>
-    <div class="sign-ko" role="img" aria-label="모모">
+      <svg class="glyph" viewBox="0 0 126 300" aria-hidden="true"><use href="#bang" x="0" y="0" width="126" height="300"/></svg>
       <svg class="glyph" viewBox="0 0 300 300" aria-hidden="true">
       <path class="g-box" style="animation-delay:.85s" fill-rule="evenodd" d="M46 6h208v176H46zM94 52v84h112V52z"/>
       <rect class="g-stem" style="animation-delay:1.05s" x="126" y="176" width="48" height="66"/>
