@@ -18,12 +18,13 @@
   });
 
   /* Poke the momo */
-  $$('.poke-me').forEach(b => b.addEventListener('click', () => {
-    b.classList.remove('poke');
-    void b.offsetWidth;
-    b.classList.add('poke');
+  const poke = $('#poke');
+  poke.addEventListener('click', () => {
+    poke.classList.remove('poke');
+    void poke.offsetWidth;
+    poke.classList.add('poke');
     navigator.vibrate?.(12);
-  }));
+  });
 
   /* The momo in the window watches the pointer */
   const eyes = $('#eyes');

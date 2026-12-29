@@ -51,7 +51,8 @@
 
 <header class="absolute inset-x-0 top-0 z-30">
   <div class="mx-auto flex h-16 max-w-[1496px] items-center justify-between px-5 lg:h-20 lg:px-12">
-        <nav aria-label="Main" class="hidden items-center gap-9 font-semibold lg:flex">
+    <a href="#top" class="font-sign text-2xl leading-none">Yoo! <span class="text-gochu">Momo</span></a>
+    <nav aria-label="Main" class="hidden items-center gap-9 font-semibold lg:flex">
       <a href="#bowl" class="underline-offset-8 decoration-3 hover:underline">The bowl</a>
       <a href="#menu" class="underline-offset-8 decoration-3 hover:underline">Menu</a>
       <a href="#visit" class="underline-offset-8 decoration-3 hover:underline">Find us</a>
@@ -63,28 +64,9 @@
 <main id="main">
 
 <!-- Hero: a shop sign that reads 요! 모모 -->
-<section id="top" class="flex flex-col justify-between gap-10 overflow-clip px-5 pb-12 pt-28 lg:gap-20 lg:px-12 lg:pb-16 lg:pt-44">
-  <!-- The name twice: English, then the same sounds in Korean -->
-  <div id="sign" class="mx-auto my-auto w-full max-w-[1400px]">
-    <div class="sign-en font-sign" role="img" aria-label="Yoo!"><span>Yoo</span><svg class="word-bang" viewBox="0 0 126 300"><symbol id="bang" viewBox="0 0 126 300" overflow="visible">
-        <g fill="#d0101a" stroke="#000" stroke-width="6" stroke-linejoin="round">
-          <path class="g-stick" style="animation-delay:1.1s" d="M22 2l25-4 12 196h-12z"/>
-          <path class="g-stick" style="animation-delay:1.25s" d="M80-4l25 6-28 192H65z"/>
-          <circle class="g-dot" cx="62" cy="256" r="30"/>
-        </g>
-      </symbol><use href="#bang" width="126" height="300"/></svg></div>
-    <div class="sign-en font-sign text-gochu" role="group" aria-label="Momo"><span aria-hidden="true">Mom</span><button type="button" aria-label="Poke the momo" class="poke-me word-momo cursor-pointer touch-manipulation text-ink">
-        <svg class="glyph" viewBox="52 0 196 196" aria-hidden="true">
-          <g class="g-steam" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round">
-          <path pathLength="100" d="M104 8c-14-16 12-26 0-44s10-22 4-36"/>
-          <path pathLength="100" d="M150-6c-14-16 12-26 0-44s10-22 4-36"/>
-          <path pathLength="100" d="M196 8c-14-16 12-26 0-44s10-22 4-36"/>
-        </g>
-          <g class="g-momo"><g class="g-squish"><use href="#momo" x="52" y="0" width="196" height="196"/></g></g>
-        </svg>
-      </button></div>
-    <div class="sign-ko" role="group" aria-label="요! 모모">
-      <button type="button" aria-label="Poke the momo" class="poke-me cursor-pointer touch-manipulation">
+<section id="top" class="flex min-h-[calc(100svh-4rem)] flex-col justify-between gap-7 overflow-clip px-5 pb-8 pt-20 lg:min-h-svh lg:gap-10 lg:px-12 lg:pb-12 lg:pt-28">
+  <div id="sign" class="mx-auto my-auto grid w-full max-w-[min(23rem,54svh)] grid-cols-2 gap-x-4 gap-y-5 sm:max-w-md lg:max-w-[min(1300px,150svh)] lg:grid-cols-[1fr_.42fr_1fr_1fr] lg:gap-x-6" role="group" aria-label="요! 모모, Korean for Yo! Momo, with a steamed momo as the first letter">
+    <button type="button" id="poke" aria-label="Poke the momo" class="cursor-pointer touch-manipulation focus-visible:outline-offset-8">
       <svg class="glyph" viewBox="0 0 300 300" aria-hidden="true">
         <g class="g-steam" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round">
           <path pathLength="100" d="M104 8c-14-16 12-26 0-44s10-22 4-36"/>
@@ -96,14 +78,24 @@
         <rect class="g-bar" style="animation-delay:.65s" x="6" y="238" width="288" height="50"/>
         <g class="g-momo"><g class="g-squish"><use href="#momo" x="52" y="0" width="196" height="196"/></g></g>
       </svg>
-      </button>
-      <svg class="glyph" viewBox="0 0 126 300" aria-hidden="true"><use href="#bang" x="0" y="0" width="126" height="300"/></svg>
-      <svg class="glyph" viewBox="0 0 300 300" aria-hidden="true">
+    </button>
+    <svg class="glyph lg:hidden" viewBox="0 0 300 300" aria-hidden="true"><use href="#bang" x="87" y="0" width="126" height="300"/></svg>
+    <svg class="glyph hidden lg:block" viewBox="0 0 126 300" aria-hidden="true">
+      <symbol id="bang" viewBox="0 0 126 300" overflow="visible">
+        <g fill="#d0101a" stroke="#000" stroke-width="6" stroke-linejoin="round">
+          <path class="g-stick" style="animation-delay:1.1s" d="M22 2l25-4 12 196h-12z"/>
+          <path class="g-stick" style="animation-delay:1.25s" d="M80-4l25 6-28 192H65z"/>
+          <circle class="g-dot" cx="62" cy="256" r="30"/>
+        </g>
+      </symbol>
+      <use href="#bang" width="126" height="300"/>
+    </svg>
+    <svg class="glyph" viewBox="0 0 300 300" aria-hidden="true">
       <path class="g-box" style="animation-delay:.85s" fill-rule="evenodd" d="M46 6h208v176H46zM94 52v84h112V52z"/>
       <rect class="g-stem" style="animation-delay:1.05s" x="126" y="176" width="48" height="66"/>
       <rect class="g-bar" style="animation-delay:.95s" x="6" y="238" width="288" height="50"/>
     </svg>
-      <svg class="glyph" viewBox="0 0 300 300" aria-hidden="true">
+    <svg class="glyph" viewBox="0 0 300 300" aria-hidden="true">
       <clipPath id="win"><path d="M94 52h112v84H94z"/></clipPath>
       <path d="M94 52h112v84H94z" fill="#d0101a" class="g-box" style="animation-delay:1s"/>
       <g clip-path="url(#win)"><g class="g-peek">
@@ -116,7 +108,6 @@
       <rect class="g-stem" style="animation-delay:1.2s" x="126" y="176" width="48" height="66"/>
       <rect class="g-bar" style="animation-delay:1.1s" x="6" y="238" width="288" height="50"/>
     </svg>
-    </div>
   </div>
 
   <div class="mx-auto grid w-full max-w-[1400px] gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -125,8 +116,8 @@
       <p class="mt-3 max-w-xl lg:text-xl">Steamed, fried, in soup or in a bowl of Korean ramen. Find us in Mirpur 10, Dhaka.</p>
     </div>
     <div class="flex flex-wrap gap-3">
-      <a href="tel:+8801608425652" class="flex min-h-13 items-center bg-gochu px-4 min-[380px]:px-6 font-semibold text-white transition-transform active:scale-95 lg:text-lg">Call to order</a>
-      <a href="#menu" class="flex min-h-13 items-center bg-ink px-4 min-[380px]:px-6 font-semibold text-white transition-transform active:scale-95 lg:text-lg">See the menu</a>
+      <a href="tel:+8801608425652" class="flex min-h-13 items-center bg-gochu px-6 font-semibold text-white transition-transform active:scale-95 lg:text-lg">Call to order</a>
+      <a href="#menu" class="flex min-h-13 items-center bg-ink px-6 font-semibold text-white transition-transform active:scale-95 lg:text-lg">See the menu</a>
     </div>
   </div>
 </section>
